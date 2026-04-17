@@ -1,0 +1,69 @@
+#---------------------------------- X-ray spectrum--------------------------------
+
+# Authors: Thalat Monajemi, Shahin Ahmadi
+
+
+#************Including X-ray text file*************
+includeFile = Tube.txt                            
+#**************************************************
+
+
+
+#-------------------------Scpring Component------------------------------------------
+s:Ge/BOX_PHANTOM/Parent="World"
+s:Ge/BOX_PHANTOM/Type="TsCylinder"
+s:Ge/BOX_PHANTOM/Material="Air"
+d:Ge/BOX_PHANTOM/RMin= 0 cm
+d:Ge/BOX_PHANTOM/RMax=1.51 cm
+d:Ge/BOX_PHANTOM/HL=0.1 cm
+d:Ge/BOX_PHANTOM/SPhi=0 deg
+d:Ge/BOX_PHANTOM/DPhi=360 deg
+d:Ge/BOX_PHANTOM/TransX=0 cm
+d:Ge/BOX_PHANTOM/TransY=-28.101 cm
+d:Ge/BOX_PHANTOM/TransZ=0 cm
+d:Ge/BOX_PHANTOM/RotX=90 deg
+d:Ge/BOX_PHANTOM/RotY=0 deg
+d:Ge/BOX_PHANTOM/RotZ=0 deg
+s:Ge/BOX_PHANTOM/Color="White"
+#s:Ge/Collimator/DrawingStyle = "Solid"
+#--------------------------------------------------------------------------------------
+
+
+
+#--------We score the X-ray in ScoringDisc component-------------
+s:Sc/EnergyScorer/Component = "BOX_PHANTOM"
+s:Sc/EnergyScorer/Quantity = "PhaseSpace"
+s:Sc/EnergyScorer/IfOutputFileAlreadyExists="OverWrite"
+s:Sc/EnergyScorer/Surface = "BOX_PHANTOM/ZPlusSurface"
+sv:Sc/EnergyScorer/OnlyIncludeParticlesCharged = 1 "Neutral"
+i:Sc/EnergyScorer/HistogramBins = 30000
+d:Sc/EnergyScorer/HistogramMin = 0.0 MeV
+d:Sc/EnergyScorer/HistogramMax = 0.3 MeV 
+i:Sc/EnergyScorer/EBins = 30000
+d:Sc/EnergyScorer/EBinMin = 0 MeV
+d:Sc/EnergyScorer/EBinMax = 0.3 MeV
+sc:Sc/EnergyScorer/EBinEnergy = "PreStep"
+s:Sc/EnergyScorer/OutputFile = "MyFile"
+s:Sc/EnergyScorer/OutputType = "ASCII"
+#-----------------------------------------------------------------
+
+
+#--------------------GRAPHICS TO VISULIZE THE SIMULATION----------------
+#s:Gr/ViewA/Type             = "OpenGL"
+#Ts/UseQt = "True"
+#i:Gr/ViewA/WindowSizeX      = 1024
+#i:Gr/ViewA/WindowSizeY      = 768
+#d:Gr/ViewA/Theta            = 90 deg
+#d:Gr/ViewA/Phi              = 0 deg
+#s:Gr/ViewA/Projection       = "Perspective"
+#d:Gr/ViewA/PerspectiveAngle = 90.0 deg
+#b:Gr/ViewA/IncludeGeometry = "True" 	
+#b:Gr/ViewA/IncludeTrajectories = "True"
+#b:Gr/ViewA/IncludeAxes = "True"
+#u:Gr/ViewA/Zoom=3
+#b:Gr/ViewA/CopyOpenGLToPDF="True"
+#s:Gr/ViewA/FileName = "MyGeo"
+#s:Gr/RefreshEvery = "Run" 
+#------------------------------------------------------------------------
+
+
